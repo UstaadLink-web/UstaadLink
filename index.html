@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UstaadLink — Find Skilled Pros Nearby | Download APK</title>
+  <meta name="description" content="UstaadLink is the first local technician hiring platform. Find electricians, plumbers, AC technicians & more nearby. Create your store for just ₹1,500 with passwordless sign-in." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #12232E;
+      --navy-light: #1E3444;
+      --green: #0FD68A;
+      --green-dark: #09B574;
+      --bg: #F7FAFC;
+      --white: #FFFFFF;
+      --text-muted: #526472;
+      --border: #E2E8F0;
+      --shadow: 0 12px 32px rgba(18, 35, 46, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--navy);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .brand-text span {
+      color: var(--green);
+    }
+
+    .nav-btn {
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--green);
+      color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 24px 80px;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 214, 138, 0.14);
+      color: #077A50;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(15, 214, 138, 0.3);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(15, 214, 138, 0.25);
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      color: var(--green);
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    /* Download Action Group */
+    .download-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .download-btn {
+      background: linear-gradient(135deg, var(--green) 0%, #0BC27C 100%);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.08rem;
+      padding: 18px 32px;
+      border-radius: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 26px rgba(15, 214, 138, 0.36);
+      transition: all 0.22s ease;
+      border: 2px solid var(--navy);
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(15, 214, 138, 0.48);
+      background: var(--green);
+    }
+
+    .download-btn:active {
+      transform: translateY(0);
+    }
+
+    .download-meta {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .download-meta strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Feature Pills */
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(18, 35, 46, 0.04);
+    }
+
+    .pill svg {
+      color: var(--green-dark);
+      flex-shrink: 0;
+    }
+
+    /* Right Column: Logo Showcase Card */
+    .logo-showcase {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-showcase::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(15, 214, 138, 0.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    /* Logo Container: uses your uploaded logo.png if present, otherwise renders the built-in SVG matching the exact logo */
+    .logo-frame {
+      width: 270px;
+      height: 270px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 18px;
+    }
+
+    .showcase-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .showcase-title span {
+      color: var(--green);
+    }
+
+    .showcase-tagline {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .showcase-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 14px 10px;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .stat-val span {
+      color: var(--green-dark);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* How it Works / Platform Highlights */
+    .section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Features Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 30px 26px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(18, 35, 46, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(15, 214, 138, 0.14);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      border: 1px solid rgba(15, 214, 138, 0.3);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Subscription Highlight Section */
+    .subscription-banner {
+      max-width: 1160px;
+      margin: 24px auto 48px;
+      padding: 0 24px;
+    }
+
+    .sub-inner {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 48px 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sub-inner::after {
+      content: "";
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(15, 214, 138, 0.24) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .sub-tag {
+      display: inline-block;
+      background: rgba(15, 214, 138, 0.2);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sub-inner h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .sub-inner h2 span {
+      color: var(--green);
+    }
+
+    .sub-inner p {
+      color: #CBD5E1;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .sub-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .sub-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: #E2E8F0;
+    }
+
+    .sub-list li svg {
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .price-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(15, 214, 138, 0.45);
+      border-radius: 22px;
+      padding: 32px 28px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .price-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .price-amount span {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .price-desc {
+      font-size: 0.88rem;
+      color: #CBD5E1;
+      margin-bottom: 22px;
+    }
+
+    .price-cta {
+      display: block;
+      width: 100%;
+      background: var(--green);
+      color: var(--navy);
+      font-weight: 800;
+      padding: 15px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .price-cta:hover {
+      background: #14e896;
+      transform: translateY(-2px);
+    }
+
+    /* Steps Section */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .step-card h4 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Final CTA */
+    .final-cta {
+      text-align: center;
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 26px;
+      padding: 52px 28px;
+      max-width: 1112px;
+      margin: 0 auto 72px;
+      box-shadow: var(--shadow);
+    }
+
+    .final-cta h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .final-cta p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 28px;
+      font-size: 1.02rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--navy);
+    }
+
+    footer strong span {
+      color: var(--green-dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 40px;
+      }
+
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .download-group,
+      .feature-pills {
+        justify-content: center;
+      }
+
+      .sub-inner {
+        grid-template-columns: 1fr;
+        padding: 36px 24px;
+      }
+
+      .grid-3,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <!-- Mini Inline Logo Icon -->
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 14V36C14 45.9411 22.0589 54 32 54C41.9411 54 50 45.9411 50 36V14H41V34C41 39.5228 36.5228 44 31 44C25.4772 44 21 39.5228 21 34V14H14Z" fill="#12232E"/>
+          <circle cx="49" cy="20" r="8" fill="#0FD68A" stroke="#12232E" stroke-width="3"/>
+          <circle cx="49" cy="20" r="3" fill="#FFFFFF"/>
+          <path d="M27 31L36 24L45 16" stroke="#0FD68A" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="27" cy="31" r="3.2" fill="#0FD68A"/>
+          <circle cx="36" cy="24" r="3.2" fill="#0FD68A"/>
+        </svg>
+        <span class="brand-text">Ustaad<span>Link</span></span>
+      </a>
+      <a href="ustaadlink.apk" download="ustaadlink.apk" class="nav-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download APK
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Pakistan's First Local Technician Hiring Platform
+      </div>
+      <h1>Find Skilled Pros <span>Nearby</span> Instantly</h1>
+      <p class="hero-subtitle">
+        Connect with verified electricians, plumbers, AC technicians, carpenters & home repair pros in your area. Zero passwords, instant passwordless sign-in, and local store creation for just <strong>₹1,500/-</strong>.
+      </p>
+
+      <!-- Main Download Button pointing to ustaadlink.apk -->
+      <div class="download-group">
+        <a href="ustaadlink.apk" download="ustaadlink.apk" class="download-btn" id="apkDownloadBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download UstaadLink APK</span>
+        </a>
+        <div class="download-meta">
+          <strong>Direct File: ustaadlink.apk</strong>
+          <span>Android App • Free Download</span>
+        </div>
+      </div>
+
+      <!-- Key Platform Highlights -->
+      <div class="feature-pills">
+        <div class="pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Passwordless User Sign-In
+        </div>
+        <div class="pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          GPS Nearby Technician Match
+        </div>
+        <div class="pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          ₹1,500/- Store Creation
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Showcase Card with Logo -->
+    <div class="logo-showcase">
+      <div class="logo-frame">
+        <!-- Uses logo.png if you upload it to GitHub; falls back to an exact SVG recreation of your UstaadLink logo -->
+        <img src="logo.png" alt="UstaadLink Logo" onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='block';" />
+        
+        <svg id="fallbackLogo" style="display:none; width: 100%; height: 100%;" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- UstaadLink Emblem Recreation -->
+          <!-- Main U & L shape -->
+          <path d="M78 96V172C78 206.242 105.758 234 140 234H188V206H146C127.222 206 112 190.778 112 172V96H78Z" fill="#12232E"/>
+          <path d="M128 96V164C128 173.941 136.059 182 146 182H176V154H156V96H128Z" fill="#12232E"/>
+          <path d="M156 202H204C208.418 202 212 205.582 212 210V218H156V202Z" fill="#12232E"/>
+          
+          <!-- Map Pin -->
+          <path d="M205 86C182.909 86 165 103.909 165 126C165 154.5 205 188 205 188C205 188 245 154.5 245 126C245 103.909 227.091 86 205 86Z" fill="#0FD68A" stroke="#12232E" stroke-width="5"/>
+          <circle cx="205" cy="126" r="14" fill="#FFFFFF" stroke="#12232E" stroke-width="5"/>
+          
+          <!-- Lightning Bolt Top -->
+          <path d="M152 74L168 62L160 82L176 76L156 104L162 84L146 90L152 74Z" fill="#0FD68A"/>
+          
+          <!-- Lightning Bolt Right -->
+          <path d="M220 192L232 180L224 198L238 194L220 222L226 202L212 208L220 192Z" fill="#0FD68A"/>
+          
+          <!-- Plug Icon -->
+          <circle cx="148" cy="114" r="6" fill="#12232E"/>
+          <path d="M144 114H154M148 108V114M152 108V114" stroke="#12232E" stroke-width="3" stroke-linecap="round"/>
+          
+          <!-- Water Drop -->
+          <path d="M142 142C142 142 134 154 134 161C134 165.418 137.582 169 142 169C146.418 169 150 165.418 150 161C150 154 142 142 142 142Z" fill="#12232E"/>
+          
+          <!-- Connecting Circuit Line -->
+          <path d="M152 184L168 168L182 154" stroke="#12232E" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="152" cy="184" r="6" fill="#12232E"/>
+          <circle cx="168" cy="168" r="6" fill="#12232E"/>
+          <circle cx="184" cy="154" r="6" fill="#12232E"/>
+          
+          <!-- Wrench Icon -->
+          <path d="M192 172L212 192M206 166C210 166 213 169 213 173C213 175 212 177 210 178L204 172C202 174 200 173 198 171L204 165C205 165 205.5 166 206 166Z" stroke="#12232E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="showcase-title">Ustaad<span>Link</span></div>
+      <div class="showcase-tagline">Find Skilled Pros Nearby</div>
+
+      <div class="showcase-stats">
+        <div class="stat-box">
+          <div class="stat-val"><span>₹1,500</span></div>
+          <div class="stat-label">Store Creation</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">No <span>Password</span></div>
+          <div class="stat-label">Fast Sign-In</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Platform Features -->
+  <section class="section" style="padding-top: 24px;">
+    <div class="section-header">
+      <h2>Built for Local Pros & Customers</h2>
+      <p>Everything you need to hire trusted technicians nearby or grow your local service store.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <h3>Nearby Technician Discovery</h3>
+        <p>Automatically detects your location to connect you with the closest electricians, plumbers, AC repairers, and skilled pros ready to help.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h3>No-Password User Sign In</h3>
+        <p>Skip forgotten passwords forever. UstaadLink uses quick, passwordless user authentication so customers can book technicians in seconds.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3>Local Store Creation — ₹1,500/-</h3>
+        <p>Technicians and service businesses can launch their own verified local store on UstaadLink with a simple one-time subscription of ₹1,500/-.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscription Model Highlight -->
+  <section class="subscription-banner">
+    <div class="sub-inner">
+      <div>
+        <span class="sub-tag">Technician & Store Subscription</span>
+        <h2>Launch Your Local Service Store for <span>₹1,500/-</span></h2>
+        <p>Whether you're an independent ustaad or run a local repair shop, get discovered by customers right in your neighborhood.</p>
+        <ul class="sub-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Verified Store Profile on UstaadLink App
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Appear in "Nearby Technicians" GPS Search Results
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Direct Customer Calls & Job Requests
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Simple Subscription Model — No Hidden Fees
+          </li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <div class="price-label">Store Creation Plan</div>
+        <div class="price-amount">₹1,500<span>/-</span></div>
+        <div class="price-desc">One-time subscription to create & list your local technician store</div>
+        <a href="ustaadlink.apk" download="ustaadlink.apk" class="price-cta">Download APK & Create Store</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section">
+    <div class="section-header">
+      <h2>How UstaadLink Works</h2>
+      <p>Simple, fast, and built for local communities.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Download & Open App</h4>
+        <p>Tap the download button to get <strong>ustaadlink.apk</strong>, install it on your Android phone, and open the app.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Passwordless Sign-In</h4>
+        <p>Sign in instantly without remembering a password and allow location access to find skilled pros near you.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Hire or List Your Store</h4>
+        <p>Hire a nearby technician directly, or subscribe for <strong>₹1,500/-</strong> to create your own local store and get hired.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Download CTA -->
+  <div class="final-cta">
+    <h2>Ready to Find Skilled Pros Nearby?</h2>
+    <p>Download the official UstaadLink APK directly from our GitHub-hosted file.</p>
+    <a href="ustaadlink.apk" download="ustaadlink.apk" class="download-btn" style="margin: 0 auto;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span>Download ustaadlink.apk</span>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Ustaad<span>Link</span></strong> — Find Skilled Pros Nearby • Local Technician Hiring Platform</p>
+    <p style="margin-top: 6px; font-size: 0.82rem;">APK File: <code>ustaadlink.apk</code> • Subscription Model: ₹1,500/- Store Creation • Passwordless Sign-In</p>
+  </footer>
+
+  <script>
+    // Ensure the download attribute always uses ustaadlink.apk
+    document.querySelectorAll('a[href="ustaadlink.apk"]').forEach(link => {
+      link.setAttribute('download', 'ustaadlink.apk');
+    });
+  </script>
+</body>
+</html>
